@@ -92,8 +92,31 @@ Since we will call lots of qiskit's methods, we hope that the ```gateType``` sho
 #### Description
 ```qatgFault``` has an optional argument called ```description```, where user can describe their fault verbally. It can help you debug if needed.
 
-## IV. Method of qATG
+### qatg
+There are several optional parameters in ```qatg``` initialization. Most of them are related to the method of qATG. Check [IV. Method of qATG](#iv-method-of-qatg) for more details.
+* ```quantumRegisterName```: the name of the quantum register in the configuration quantum circuit. Default: "q".
+* ```classicalRegisterName```: the name of the classical register in the configuration quantum circuit. Default: "c".
+* ```gridSlice```: the slice number while operating grid search. Default: $21$.
+* ```gradientDescentSearchTime```: the maximum search time while operating gradient descent. Default: $800$.
+* ```gradientDescentStep```: the gradient descent step while operating gradient descent. Default: $0.01$.
+* ```maxTestTemplateSize```: the maximum number of test elements in one test template. Default: $50$.
+* ```minRequiredEffectSize```: the minimum required effect size that halts the operation of adding new test elements into the test template. Default: $3$.
+There are also several optional parameters in ```qatg.configurationSimulationSetup```.
+* ```oneQubitErrorProb```: the depolarizing error probability of single-qubit gates while simulating the configuration. Default: $0.001$.
+* ```twoQubitErrorProb```: the depolarizing error probability of two-qubit gates while simulating the configuration. Default: $0.1$.
+* ```zeroReadoutErrorProb```: the readout error probability of state 0 when measuring during the simulation. Should be an 1x2 array with sum 1, for example, $[0.985, 0.015]$. Default: $[0.985, 0.015]$.
+* ```oneReadoutErrorProb```: the readout error probability of state 1 when measuring during the simulation. Should be an 1x2 array with sum 1, for example, $[0.015, 0.985]$. Default: $[0.015, 0.985]$.
+* ```targetAlpha```: required alpha for the configuration. Default: $0.99$.
+* ```targetBeta```: required beta for the configuration. Default: $0.999$.
+* ```simulationShots```: measure shots of the simulation. This value should be big since it's exploring the unknown distribution after the simulation. Default: $200000$.
+* ```testSampleTime```: how many samples should the simulator sample while calculating overkill and test escape. Default: $10000$.
+There are also several optional parameters in ```createTestConfiguration```.
+* ```singleInitialState```: the initial state of the quantum circuit while generating single-qubit gate test configurations. Default: $[1, 0]$.
+* ```twoInitialState```: the initial state of the quantum circuit while generating two-qubit gate test configurations. Default: $[1, 0, 0, 0]$.
+* ```simulateConfiguration```: simulate the configuration after generate it or not. If true, then ```configurationSimulationSetup``` must be called before ```createTestConfiguration```. If false, the repetition, simulate overkill and test escape will be ```numpy.nan```.
 
+## IV. Method of qATG
+Not yet done this part.
 ### Transpile
 As to make sense, the ```gateType``` of each single-qubit fault should be included in ```basisGateSet```.
 
