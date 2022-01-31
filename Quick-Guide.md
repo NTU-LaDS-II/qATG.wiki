@@ -1,9 +1,9 @@
 # qATG Quick Guide
-v. Jan.2022
+v. Jan.2022  
 Authors: ...
 
 ## I. Introduction
-**qATG** is an open-source project based on "cite" and "cite". It automatic generates a test configuration (which is a list of quantum gates) based on the quantum circuit size, quantum circuit basis gate set, and quantum circuit faults that are given by the user.
+**qATG** is an open-source project based on "cite" and "cite". It automatic generates a test configuration (which is a list of quantum gates) based on the quantum circuit size, quantum circuit basis gate set, and quantum circuit faults that are given by the user.  
 [The github link is here](https://github.com/MartianSheep/quantum-ATG).
 
 ## II. Quick Start
@@ -35,7 +35,7 @@ After declaring the faults, we move on to generate the test configuration. Here 
 ```python=
 from qatg import qatg
 
-singleFaultList = [myUFault(0)]
+singleFaultList = [myUFault(qubit = 0)]
 twoFaultList = []
 
 generator = qatg(circuitSize = 5, basisGateSet = [qGate.UGate])
@@ -44,6 +44,9 @@ configurationList = generator.createTestConfiguration(singleFaultList, twoFaultL
 ```
 Here we explain the code:
 1. ```qatg(circuitSize, basisGateSet)``` returns a object with class ```qatg```, which is our test generator. ```circuitSize``` gives the circuit size of the quantum circuit (and the qubits will be numbered into ```0 ~ (circuitSize-1)```), and ```basisGateSet``` is a list that contains the basis gates that the quantum circuit supports. Note that every gate in ```basisGateSet``` should also be in ```qiskit.circuit.library```, and the whole gate set should be *universal*. Check [IV. Method of qATG - Transpile](###transpile) for detailed descriptions.
+2. Since the generator needs to simulate the circuit to checkout the repetition, overkill and test escape, thus we have to initialize the simulation setup first. Use ```generator.configurationSimulationSetup()``` to initialize the simulation setup, with the default values.
+3. ```generator.createTestConfiguration(singleFaultList, twoFaultList)``` returns a list of configurations. The configuration is in type ```qatgConfiguration```. ```singleFaultList``` is the list of single-qubit faults, which is only ```[myUFault(qubit = 0)]``` in this case; ```twoFaultList``` is the list of two-qubit faults, which is a empty list in this case.
+4. To get the configuration, use ```configuration.getConfigurationQuantumCircuit()``` for ```configuration``` in ```configurationList```. It will return a qiskit circuit.
 
 ## III. Detailed Arguments
 
