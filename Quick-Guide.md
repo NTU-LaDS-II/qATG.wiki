@@ -1,6 +1,6 @@
 # qATG Quick Guide
 v. Jan.2022  
-Authors: ...
+Authors: Chin-Yang Jen, Chin-Huan Wang, Cheng-Yun Hsieh, Yu-Min Li and James Chien-Mo Li
 
 ## I. Introduction
 **qATG** is an open-source project based on "cite" and "cite". It automatic generates a test configuration (which is a list of quantum gates) based on the quantum circuit size, quantum circuit basis gate set, and quantum circuit faults that are given by the user.  
@@ -52,7 +52,7 @@ Here we explain the code:
 ### qatgFault
 #### About Faults' Gate Types
 Since we will call lots of qiskit's methods, we hope that the ```gateType``` should be ```qiskit.circuit.library``` gates. And for the return gates of ```createFaulty```, we hope that the type of it should still be ```qiskit.circuit.library``` gates, or other compatible types
-1. For ```qiskit.circuit.library``` gates, we have ```qiskit.circuit.library.UGate```, ```qiskit.circuit.library.RXGate```, ```qiskit.circuit.library.RZGate```, ```qiskit.circuit.library.CXGate```, and so on. You can check [Qiskit Circuit Library](https://qiskit.org/documentation/apidoc/circuit_library.html) for more details. Note that please seperate those single-qubit gates, two-qubit gates, and multi-qubit gates with more than two qubits as input. Our generator currently does not support multi-qubit gates faults with more than two qubits as input.
+1. For ```qiskit.circuit.library``` gates, we have ```qiskit.circuit.library.UGate```, ```qiskit.circuit.library.RXGate```, ```qiskit.circuit.library.RZGate```, ```qiskit.circuit.library.CXGate```, and so on. You can check [Qiskit Circuit Library](https://qiskit.org/documentation/apidoc/circuit_library.html)[target=_blank] for more details. Note that please seperate those single-qubit gates, two-qubit gates, and multi-qubit gates with more than two qubits as input. Our generator currently does not support multi-qubit gates faults with more than two qubits as input.
 2. For "other compatible types", since the user-defined fault might be complex, user can construct a circuit based on given parameters, and consider the circuit as the faulty gate. Here is a brief example:
     1. Our fault-free gate is a CXGate, and I would like to implement my faulty gate as the gate shown below:
         ![](https://i.imgur.com/YaOYRJA.png)
@@ -93,6 +93,7 @@ Since we will call lots of qiskit's methods, we hope that the ```gateType``` sho
 ```qatgFault``` has an optional argument called ```description```, where user can describe their fault verbally. It can help you debug if needed.
 
 ### qatg
+#### Initialization
 There are several optional parameters in ```qatg``` initialization. Most of them are related to the method of qATG. Check [IV. Method of qATG](#iv-method-of-qatg) for more details.
 * ```quantumRegisterName```: the name of the quantum register in the configuration quantum circuit. Default: "q".
 * ```classicalRegisterName```: the name of the classical register in the configuration quantum circuit. Default: "c".
@@ -101,6 +102,7 @@ There are several optional parameters in ```qatg``` initialization. Most of them
 * ```gradientDescentStep```: the gradient descent step while operating gradient descent. Default: $0.01$.
 * ```maxTestTemplateSize```: the maximum number of test elements in one test template. Default: $50$.
 * ```minRequiredEffectSize```: the minimum required effect size that halts the operation of adding new test elements into the test template. Default: $3$.
+#### Simulation Setup
 There are also several optional parameters in ```qatg.configurationSimulationSetup```.
 * ```oneQubitErrorProb```: the depolarizing error probability of single-qubit gates while simulating the configuration. Default: $0.001$.
 * ```twoQubitErrorProb```: the depolarizing error probability of two-qubit gates while simulating the configuration. Default: $0.1$.
@@ -110,13 +112,14 @@ There are also several optional parameters in ```qatg.configurationSimulationSet
 * ```targetBeta```: required beta for the configuration. Default: $0.999$.
 * ```simulationShots```: measure shots of the simulation. This value should be big since it's exploring the unknown distribution after the simulation. Default: $200000$.
 * ```testSampleTime```: how many samples should the simulator sample while calculating overkill and test escape. Default: $10000$.
+#### Create Test Configuration
 There are also several optional parameters in ```createTestConfiguration```.
 * ```singleInitialState```: the initial state of the quantum circuit while generating single-qubit gate test configurations. Default: $[1, 0]$.
 * ```twoInitialState```: the initial state of the quantum circuit while generating two-qubit gate test configurations. Default: $[1, 0, 0, 0]$.
-* ```simulateConfiguration```: simulate the configuration after generate it or not. If true, then ```configurationSimulationSetup``` must be called before ```createTestConfiguration```. If false, the repetition, simulate overkill and test escape will be ```numpy.nan```.
+* ```simulateConfiguration```: simulate the configuration after generate it or not. If true, then ```configurationSimulationSetup``` must be called before ```createTestConfiguration```. If false, the repetition, simulate overkill and test escape will be ```numpy.nan```. Default: **True**.
 
 ## IV. Method of qATG
-Not yet done this part.
+Not yet done this part. You can see (paper) for more details.
 ### Transpile
 As to make sense, the ```gateType``` of each single-qubit fault should be included in ```basisGateSet```.
 
